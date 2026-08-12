@@ -1,0 +1,149 @@
+.formcontainer
+{
+    z-index: 2;
+    margin: auto;
+    margin-top: 40px;
+     margin-bottom: 40px;
+    width: 400px;
+    height: 450px;
+    border: 1px solid white;
+    border-radius: 21px;
+    text-align: center;
+}
+input
+{
+    padding: 3px 3px;
+    width: 70%;
+}
+
+.loginHeading
+{
+    padding-top: 20px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+
+}
+
+.form-heading
+{font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    
+}
+
+.para1
+{
+    font-size: 13px;
+}
+
+img{
+    
+    width: 40px;
+    
+}
+
+.specs
+{
+    width: 70px; /* or your actual size */
+    margin: 0 auto; /* to center it */
+    display: block; /* to allow centering */
+    
+    /* Make the dark icon bright white */
+    filter: brightness(0) invert(1);
+    
+    /* Optional: If the original icon was slightly gray, use this 
+       to force it to pure white first: */
+    /* filter: grayscale(100%) brightness(0) invert(1); */
+}
+
+.fa-arrow-right-to-bracket
+{
+    font-size: 25px;
+}
+
+.fa-heart-pulse {
+ background: linear-gradient(180deg, #0a17da 0%, #06f7ef 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+}
+
+
+.mainc
+{
+    z-index: -1;
+    padding: 10px;
+   background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.9)),url("https://images.unsplash.com/photo-1628771065518-0d82f1938462?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+   background-repeat: no-repeat;
+   background-size: cover;
+   background-position: center center;
+}
+
+/* Target your input fields (adjust the class name as needed) */
+.login-input {
+    background-color: transparent; /* This makes the white background disappear */
+    border: 1px solid rgba(255, 255, 255, 0.5); /* Adds a subtle white border so users can see the field */
+    color: white; /* Ensures the text the user types is visible */
+}
+
+/* Optional: Change the border color when the user clicks into the field */
+.login-input:focus {
+    outline: none; 
+    border-color: white; 
+    background-color: transparent; /* Forces it to stay transparent on click */
+    color: white; /* Ensures text stays white */
+}
+
+
+/* Strip default styling and make it transparent */
+.login-checkboxx {
+    appearance: none; 
+    -webkit-appearance: none; /* Needed for Safari/Chrome */
+    width: 16px;
+    height: 16px;
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 4px;
+    cursor: pointer;
+    position: relative;
+    vertical-align: middle; /* Keeps it lined up with your text */
+}
+
+/* This forces the stubborn blue background to go away when checked */
+.login-checkbox:checked {
+    background-color: transparent !important; 
+    /* border: 1px solid rgba(255, 255, 255, 0.5);  */
+}
+
+/* Create our own white checkmark when clicked */
+.login-checkbox:checked::before {
+    /* content: '✔';  */
+    color: white;
+    position: absolute;
+    font-size: 12px;
+    top: -1px;
+    left: 2px;
+}
+
+.form-register-label
+{
+    font-size: 11px;
+}
+
+.login-submit {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Makes the hover effect smooth */
+}
+
+/* Subtle feedback when the user hovers over the button */
+.login-submit:hover {
+    background-color: rgba(255, 255, 255, 0.1); 
+    border-color: white;
+}
+
+
+
+
+
+

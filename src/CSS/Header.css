@@ -1,0 +1,73 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+ul
+{
+    display: flex;
+    justify-content: center;
+}
+
+li
+{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    list-style-type: none;
+    margin: 10px;
+    font-size: 16px;
+   
+}
+
+.home
+{
+    margin-left: 370px;
+}
+
+.login
+{
+    margin-left: 380px;
+}
+
+.nav-text
+{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.logo
+{
+    font-size: 30px;
+}
+
+
+
+/* =====================================================ToolTips= */
+.cart-icon-wrapper {
+  position: relative;
+}
+
+.cart-icon-wrapper::after {
+  content: "View Cart";
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.cart-icon-wrapper:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+
+
