@@ -10,8 +10,6 @@ const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const from = location.state?.from?.pathname;
-
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -26,28 +24,55 @@ const Login = () => {
           }
         }
       );
-      
+
+      console.log("=== FULL BACKEND RESPONSE DATA ===");
+      console.log(response.data);
+
+      const data = response.data;
+
+      // Extract role by checking ALL common Spring Boot naming conventions
+      let extractedRole = 
+        data.role?.roleName ||
+        data.role?.name ||
+        data.role ||
+        data.roleName ||
+        data.userRole ||
+        (Array.isArray(data.authorities) ? data.authorities[0]?.authority : "") ||
+        (Array.isArray(data.roles) ? data.roles[0]?.name || data.roles[0] : "") ||
+        "";
+
+      const normalizedRole = String(extractedRole).toUpperCase().trim();
+      console.log("Extracted Role String:", normalizedRole);
+
+      // Save user details to localStorage
       localStorage.setItem("user", JSON.stringify({
-        id: response.data.id,
-        role: response.data.role,
-        user: response.data
+        id: data.id,
+        role: normalizedRole,
+        user: data
       }));
 
       window.dispatchEvent(new Event("storage"));
-      alert("Login Successful...");
-      
-      if (from) {
-        navigate(from, { replace: true });
-      } else if (response.data.role === "ADMIN") {
-        navigate("/admindashboard");
+
+      // Check if role contains ADMIN
+      const isAdmin = normalizedRole.includes("ADMIN");
+
+      if (isAdmin) {
+        alert("Welcome Admin! Redirecting to Admin Dashboard...");
+        navigate("/admindashboard", { replace: true });
       } else {
-        navigate("/userdashboard");
+        alert("Login Successful!");
+        const from = location.state?.from?.pathname;
+        if (from && from !== "/login") {
+          navigate(from, { replace: true });
+        } else {
+          navigate("/userdashboard", { replace: true });
+        }
       }
-      
+
     } catch (error) {
       console.error("Login Error:", error);
       if (error.response) {
-        alert(error.response.data);
+        alert(typeof error.response.data === 'string' ? error.response.data : "Invalid Credentials");
       } else {
         alert("Server Error");
       }

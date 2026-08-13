@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BrowserRouter, Routes , Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Header from './Components/Header'
 import Footer from './Components/Footer'
 import reactLogo from './assets/react.svg'
@@ -21,26 +21,49 @@ import AdminDashboard from './Pages/AdminDashboard'
 import Products from './Pages/Products'
 import Wishlist from './Pages/Wishlist'
 
+// Helper Component for Role Protection
+const ProtectedAdminRoute = ({ children }) => {
+  const storedUser = JSON.parse(localStorage.getItem("user") || "{}");
+  const role = String(storedUser?.role || storedUser?.user?.role || "").toUpperCase();
+
+  if (role === "ROLE_ADMIN" || role === "ADMIN") {
+    return children;
+  }
+  return <Navigate to="/userdashboard" replace />;
+};
+
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
       <BrowserRouter>
-      <Header />
-      <Routes>
-         <Route path='/' element={<Home />} />
-        <Route path='/about' element={<About />} />
-         <Route path='/services' element={<Services />} />
+        <Header />
+        <Routes>
+          <Route path='/' element={<Home />} />
+          <Route path='/about' element={<About />} />
+          <Route path='/services' element={<Services />} />
           <Route path='/login' element={<Login />} />
-        <Route path='/cart' element={<Cart />} />
-        <Route path='/register' element={<Register />} />
-        <Route path='/userdashboard' element={<UserDashboard />} />
-        <Route path='/products' element={<Products />} />
-        <Route path='/admindashboard' element={<AdminDashboard/>} />
-        <Route path='/wishlist' element={<Wishlist/>} />
-      </Routes>
-      <Footer />
+          <Route path='/cart' element={<Cart />} />
+          <Route path='/register' element={<Register />} />
+          <Route path='/userdashboard' element={<UserDashboard />} />
+          <Route path='/products' element={<Products />} />
+          <Route path='/wishlist' element={<Wishlist />} />
+
+          {/* Protected Admin Dashboard Route */}
+          <Route 
+            path='/admindashboard' 
+            element={
+              <ProtectedAdminRoute>
+                <AdminDashboard />
+              </ProtectedAdminRoute>
+            } 
+          />
+          
+          {/* Catch-all fallback */}
+          <Route path='*' element={<Navigate to="/" replace />} />
+        </Routes>
+        <Footer />
       </BrowserRouter>
     </>
   )
