@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom'
 import Header from './Components/Header'
 import Footer from './Components/Footer'
 import reactLogo from './assets/react.svg'
@@ -32,14 +32,25 @@ const ProtectedAdminRoute = ({ children }) => {
   return <Navigate to="/userdashboard" replace />;
 };
 
+// Layout Wrapper for Customer/User pages that require Header & Footer
+const MainLayout = () => {
+  return (
+    <>
+      <Header />
+      <Outlet /> {/* Renders whichever child route is currently active */}
+      <Footer />
+    </>
+  );
+};
+
 function App() {
   const [count, setCount] = useState(0)
 
   return (
-    <>
-      <BrowserRouter>
-        <Header />
-        <Routes>
+    <BrowserRouter>
+      <Routes>
+        {/* All routes inside this Layout will render with Header and Footer */}
+        <Route element={<MainLayout />}>
           <Route path='/' element={<Home />} />
           <Route path='/about' element={<About />} />
           <Route path='/services' element={<Services />} />
@@ -49,23 +60,22 @@ function App() {
           <Route path='/userdashboard' element={<UserDashboard />} />
           <Route path='/products' element={<Products />} />
           <Route path='/wishlist' element={<Wishlist />} />
+        </Route>
 
-          {/* Protected Admin Dashboard Route */}
-          <Route 
-            path='/admindashboard' 
-            element={
-              <ProtectedAdminRoute>
-                <AdminDashboard />
-              </ProtectedAdminRoute>
-            } 
-          />
-          
-          {/* Catch-all fallback */}
-          <Route path='*' element={<Navigate to="/" replace />} />
-        </Routes>
-        <Footer />
-      </BrowserRouter>
-    </>
+        {/* Admin Route outside MainLayout: NO Header or Footer will render here */}
+        <Route 
+          path='/admindashboard' 
+          element={
+            <ProtectedAdminRoute>
+              <AdminDashboard />
+            </ProtectedAdminRoute>
+          } 
+        />
+        
+        {/* Catch-all fallback */}
+        <Route path='*' element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
